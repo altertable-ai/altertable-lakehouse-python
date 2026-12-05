@@ -191,9 +191,11 @@ class Client:
         except httpx.RequestError as e:
             self._handle_error(e)
 
-    def cancel_query(self, query_id: str, session_id: str) -> CancelQueryResponse:
+    def cancel_query(self, query_id: str, session_id: Optional[str] = None) -> CancelQueryResponse:
+        """Cancel by query ID; optionally forward a legacy server session ID."""
         try:
-            res = self._client.delete(f"/query/{query_id}", params={"session_id": session_id})
+            params = {"session_id": session_id} if session_id is not None else None
+            res = self._client.delete(f"/query/{query_id}", params=params)
             self._check_response(res)
             return CancelQueryResponse(**res.json())
         except httpx.RequestError as e:
