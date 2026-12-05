@@ -8,6 +8,12 @@ All notable changes to this project will be documented in this file.
 
 * Close the Python client's connection pool explicitly or with a context manager.
 
+### Changed
+
+* Align with specs v0.14.0: query logs use `SessionKind.HTTP` (replacing the `HTTP_*` variants), expose top-level progress and session metadata, and accept null stats.
+* Cancel queries by query ID alone; the optional legacy session argument is forwarded only when supplied (for older servers).
+* Replace the old nested `progress` attribute with `percentage`, `rows_processed`, and `total_rows` (all optional).
+
 ### Breaking Changes
 
 * Drop Python 3.9 support. Python 3.10 or later is required.

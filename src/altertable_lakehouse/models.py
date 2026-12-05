@@ -36,11 +36,7 @@ class TaskStatus(str, Enum):
 
 class SessionKind(str, Enum):
     ARROW_FLIGHT_SQL = "ArrowFlightSQL"
-    HTTP_QUERY = "HttpQuery"
-    HTTP_CANCEL = "HttpCancel"
-    HTTP_VALIDATE = "HttpValidate"
-    HTTP_EXPLAIN = "HttpExplain"
-    HTTP_AUTOCOMPLETE = "HttpAutocomplete"
+    HTTP = "HTTP"
     POSTGRES = "Postgres"
 
 
@@ -90,8 +86,14 @@ class QueryLogResponse(BaseModel):
     session_id: Optional[str] = None
     client_interface: SessionKind
     error: Optional[str] = None
-    stats: Dict[str, Any] = Field(default_factory=dict)
-    progress: Optional[Dict[str, Any]] = None
+    stats: Optional[Dict[str, Any]] = None
+    percentage: Optional[float] = None
+    rows_processed: Optional[int] = Field(default=None, ge=0)
+    total_rows: Optional[int] = Field(default=None, ge=0)
+    threads: Optional[int] = None
+    fingerprint: Optional[str] = None
+    session_catalog: Optional[str] = None
+    session_schema: Optional[str] = None
     visible: bool
     requested_by: Optional[str] = None
     user_agent: Optional[str] = None
