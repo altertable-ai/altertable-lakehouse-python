@@ -151,12 +151,17 @@ print(res.connections_errors)
 ```python
 # Get query status
 log_res = client.get_query("query_uuid_here")
-print(log_res.progress)
+print(log_res.percentage, log_res.rows_processed, log_res.total_rows)
+# These fields are None when no progress estimate is available.
 
 # Cancel a query
-cancel_res = client.cancel_query("query_uuid_here", "session_id_here")
+cancel_res = client.cancel_query("query_uuid_here")
 print(cancel_res.cancelled)
 ```
+
+Progress polling may see a 404 before the query log is recorded; retry in your
+polling loop. The legacy `session_id` cancellation argument is optional and
+forwarded only when explicitly supplied for compatibility with older servers.
 
 ### Autocomplete
 
