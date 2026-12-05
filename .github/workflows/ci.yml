@@ -62,6 +62,9 @@ jobs:
 
       - name: Install dependencies
         run: |
+          # virtualenv 21+ cannot create Python 3.9 environments.
+          # Poetry reuses this environment created by the target interpreter.
+          python -m venv .venv
           if [ "${{ matrix.python-version }}" = "3.9" ]; then
             poetry install
           else
