@@ -14,6 +14,17 @@ All notable changes to this project will be documented in this file.
 
 * Preserve SDK HTTP errors and their response bodies for streamed queries instead of raising `httpx.ResponseNotRead`.
 
+## [2.0.0](https://github.com/altertable-ai/altertable-lakehouse-python/compare/altertable-lakehouse-v1.0.0...altertable-lakehouse-v2.0.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* **deps:** Python 3.9 is no longer supported; Python 3.10 or later is required.
+
+### Bug Fixes
+
+* **deps:** refresh security dependencies and drop Python 3.9 ([#37](https://github.com/altertable-ai/altertable-lakehouse-python/issues/37)) ([e368d16](https://github.com/altertable-ai/altertable-lakehouse-python/commit/e368d166f779382662f3a11ec8c0e318e0163f21))
+
 ## [1.0.0](https://github.com/altertable-ai/altertable-lakehouse-python/compare/altertable-lakehouse-v0.5.1...altertable-lakehouse-v1.0.0) (2026-11-06)
 
 
