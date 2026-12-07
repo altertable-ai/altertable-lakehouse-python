@@ -2,6 +2,8 @@
 
 Official Python SDK for the Altertable Lakehouse API.
 
+Requires Python 3.10 or later. Python 3.9 is no longer supported.
+
 ## Installation
 
 ```bash
