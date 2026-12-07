@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Breaking Changes
+
+* Drop Python 3.9 support. Python 3.10 or later is required.
+
 ### Fixed
+
+* Refresh patched development dependencies and pin Poetry 2.5.2 in CI.
 
 * Preserve SDK HTTP errors and their response bodies for streamed queries instead of raising `httpx.ResponseNotRead`.
 
