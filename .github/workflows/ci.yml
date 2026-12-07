@@ -63,6 +63,8 @@ jobs:
       - name: Install dependencies
         run: |
           if [ "${{ matrix.python-version }}" = "3.9" ]; then
+            # Current virtualenv no longer creates Python 3.9 environments.
+            python -m venv .venv
             poetry install
           else
             poetry install --extras ibis
