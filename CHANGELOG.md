@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+* Close the Python client's connection pool explicitly or with a context manager.
+
 ### Breaking Changes
 
 * Drop Python 3.9 support. Python 3.10 or later is required.

@@ -58,6 +58,17 @@ client = Client(username="your_username", password="your_password")
 client = Client(username="your_username", password="your_password", verify=False)
 ```
 
+Call `client.close()` at application shutdown to release the HTTP connection pool.
+For a short-lived client, use a context manager.
+
+```python
+from altertable_lakehouse import Client
+from altertable_lakehouse.models import QueryRequest
+
+with Client(username="your_username", password="your_password") as client:
+    result = client.query_all(QueryRequest(statement="SELECT 1"))
+```
+
 ### Querying
 
 ```python
