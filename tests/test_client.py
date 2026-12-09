@@ -215,10 +215,12 @@ def test_autocomplete(client):
 
 
 def test_get_query(client):
-    try:
-        client.get_query("00000000-0000-0000-0000-000000000000")
-    except errors.ApiError as e:
-        assert e.status_code == 404
+    result = client.query_all(models.QueryRequest(statement="SELECT 1"))
+    query_id = result.metadata.values["query_id"]
+    log = client.get_query(query_id)
+    assert log.uuid == query_id
+    assert log.client_interface is models.SessionKind.HTTP
+    assert isinstance(log.fingerprint, int)
 
 def test_get_task(client):
     try:
@@ -227,10 +229,10 @@ def test_get_task(client):
         assert e.status_code == 404
 
 def test_cancel_query(client):
-    try:
-        client.cancel_query("00000000-0000-0000-0000-000000000000", "session-id")
-    except errors.ApiError as e:
-        assert e.status_code == 404
+    result = client.query_all(models.QueryRequest(statement="SELECT 1"))
+    query_id = result.metadata.values["query_id"]
+    response = client.cancel_query(query_id)
+    assert isinstance(response.cancelled, bool)
 
 def test_query_returns_stream_metadata_and_columns(client):
     metadata, columns, rows = client.query(models.QueryRequest(statement="SELECT 1"))
