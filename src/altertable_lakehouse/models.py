@@ -91,7 +91,7 @@ class QueryLogResponse(BaseModel):
     rows_processed: Optional[int] = Field(default=None, ge=0)
     total_rows: Optional[int] = Field(default=None, ge=0)
     threads: Optional[int] = None
-    fingerprint: Optional[str] = None
+    fingerprint: Optional[int] = None
     session_catalog: Optional[str] = None
     session_schema: Optional[str] = None
     visible: bool
