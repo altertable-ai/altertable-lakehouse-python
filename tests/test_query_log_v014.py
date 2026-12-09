@@ -17,7 +17,7 @@ def test_get_query_accepts_http_logs_with_and_without_top_level_progress(running
         "visible": True,
         "stats": None,
         "threads": 32,
-        "fingerprint": "query-fingerprint",
+        "fingerprint": None if running else 9223372036854775807,
         "session_catalog": "catalog",
         "session_schema": "main",
     }
@@ -39,7 +39,7 @@ def test_get_query_accepts_http_logs_with_and_without_top_level_progress(running
     assert log.client_interface is models.SessionKind.HTTP
     assert log.stats is None
     assert (log.threads, log.fingerprint, log.session_catalog, log.session_schema) == (
-        32, "query-fingerprint", "catalog", "main"
+        32, None if running else 9223372036854775807, "catalog", "main"
     )
     serialized = log.model_dump(exclude_none=True)
     assert "progress" not in serialized

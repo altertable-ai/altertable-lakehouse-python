@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+* Decode finished query-log fingerprints as integers.
+
 * Refresh patched development dependencies and pin Poetry 2.5.2 in CI.
 
 * Preserve SDK HTTP errors and their response bodies for streamed queries instead of raising `httpx.ResponseNotRead`.
