@@ -7,7 +7,7 @@ readme = "README.md"
 packages = [{include = "altertable_lakehouse", from = "src"}]
 
 [tool.poetry.dependencies]
-python = "^3.9"
+python = "^3.10"
 httpx = "^0.28.1"
 dataclasses-json = "^0.6.7"
 pydantic = "^2.12.5"
@@ -23,7 +23,7 @@ ibis = ["ibis-framework", "pandas", "pyarrow", "pyarrow-hotfix"]
 altertable = "altertable_lakehouse.ibis"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^8.0.0"
+pytest = "^9.0.3"
 ruff = "^0.3.0"
 mypy = "^1.8.0"
 testcontainers = "<4.0"
