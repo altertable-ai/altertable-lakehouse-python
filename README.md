@@ -47,9 +47,7 @@ Use marimo's Datasources panel to add SQL cells for your own tables.
 
 ## Compute sizes
 
-`3XL` is the largest supported compute size (128 threads). `4XL` is deprecated;
-the server still accepts it and runs it as `3XL`. Existing requests keep their
-wire value for compatibility. Prefer `3XL` for new requests.
+`3XL` (128 threads) is the largest compute size. `4XL` is deprecated and runs as `3XL`.
 
 ## Usage
 
@@ -163,20 +161,15 @@ print(res.connections_errors)
 ```python
 # Get query status
 log_res = client.get_query("query_uuid_here")
-print(log_res.percentage, log_res.rows_processed, log_res.total_rows)
-# These fields are None when no progress estimate is available.
+print(log_res.percentage, log_res.rows_processed, log_res.total_rows)  # None without an estimate
 
 # Cancel a query
 cancel_res = client.cancel_query("query_uuid_here")
 print(cancel_res.cancelled)
 ```
 
-To poll a query's progress, call `client.get_query(query_id, live=True)`. It reads
-running and recently finished queries only, so polling uses no compute. It raises an
-`ApiError` with status 404 until the query starts; retry in your polling loop.
-
-The legacy `session_id` cancellation argument is optional and forwarded only when
-explicitly supplied for compatibility with older servers.
+To poll progress, pass `live=True`: it skips the query history, so polling uses no compute.
+It raises `ApiError` with status 404 until the query starts, so retry in your loop.
 
 ### Autocomplete
 

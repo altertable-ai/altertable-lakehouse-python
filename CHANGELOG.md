@@ -12,8 +12,8 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-* Document `4XL` deprecation: the server runs it as `3XL` (128 threads). Preserve the enum and existing wire value for compatibility.
-* Cancel queries by query ID alone; the optional legacy session argument is forwarded only when supplied (for older servers).
+* Deprecate the `4XL` compute size: the server runs it as `3XL`.
+* Cancel queries by ID alone: `session_id` is now optional.
 
 ### Breaking Changes
 

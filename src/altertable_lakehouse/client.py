@@ -208,7 +208,7 @@ class Client:
             self._handle_error(e)
 
     def cancel_query(self, query_id: str, session_id: Optional[str] = None) -> CancelQueryResponse:
-        """Cancel by query ID; optionally forward a legacy server session ID."""
+        """Cancel a query; only older servers need `session_id`."""
         try:
             params = {"session_id": session_id} if session_id is not None else None
             res = self._client.delete(f"/query/{query_id}", params=params)

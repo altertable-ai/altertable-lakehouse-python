@@ -231,8 +231,7 @@ def test_get_task(client):
 def test_cancel_query(client):
     result = client.query_all(models.QueryRequest(statement="SELECT 1"))
     query_id = result.metadata.values["query_id"]
-    response = client.cancel_query(query_id)
-    assert isinstance(response.cancelled, bool)
+    assert client.cancel_query(query_id).cancelled
 
 def test_query_returns_stream_metadata_and_columns(client):
     metadata, columns, rows = client.query(models.QueryRequest(statement="SELECT 1"))
