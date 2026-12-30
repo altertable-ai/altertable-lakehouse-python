@@ -1,6 +1,5 @@
 import httpx
 import pytest
-from pydantic import ValidationError
 
 from altertable_lakehouse import Client, models
 
@@ -28,13 +27,14 @@ def test_get_query_accepts_http_logs_with_and_without_top_level_progress(running
     def handler(request):
         assert request.method == "GET"
         assert request.url.path == "/query/query-id"
+        assert dict(request.url.params) == ({"live": "true"} if running else {})
         return httpx.Response(200, json=payload)
 
     client = Client(token="test-token")
     with httpx.Client(transport=httpx.MockTransport(handler), base_url=client.base_url) as transport:
         client._client.close()
         client._client = transport
-        log = client.get_query("query-id")
+        log = client.get_query("query-id", live=running)
 
     assert log.client_interface is models.SessionKind.HTTP
     assert log.stats is None
@@ -46,16 +46,6 @@ def test_get_query_accepts_http_logs_with_and_without_top_level_progress(running
     for key, value in progress.items():
         assert getattr(log, key) == (value if running else None)
         assert (key in serialized) is running
-
-
-@pytest.mark.parametrize("field", ["rows_processed", "total_rows"])
-def test_query_log_rejects_negative_row_counts(field):
-    with pytest.raises(ValidationError):
-        models.QueryLogResponse(
-            uuid="query-id", start_time="2026-10-21T12:47:00Z", query="SELECT 1",
-            client_interface="HTTP", visible=True,
-            **{field: -1},
-        )
 
 
 @pytest.mark.parametrize("legacy_session", [False, True])

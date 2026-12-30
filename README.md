@@ -171,9 +171,12 @@ cancel_res = client.cancel_query("query_uuid_here")
 print(cancel_res.cancelled)
 ```
 
-Progress polling may see a 404 before the query log is recorded; retry in your
-polling loop. The legacy `session_id` cancellation argument is optional and
-forwarded only when explicitly supplied for compatibility with older servers.
+To poll a query's progress, call `client.get_query(query_id, live=True)`. It reads
+running and recently finished queries only, so polling uses no compute. It raises an
+`ApiError` with status 404 until the query starts; retry in your polling loop.
+
+The legacy `session_id` cancellation argument is optional and forwarded only when
+explicitly supplied for compatibility with older servers.
 
 ### Autocomplete
 

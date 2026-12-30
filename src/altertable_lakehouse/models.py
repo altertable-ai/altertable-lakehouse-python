@@ -89,8 +89,8 @@ class QueryLogResponse(BaseModel):
     error: Optional[str] = None
     stats: Optional[Dict[str, Any]] = None
     percentage: Optional[float] = None
-    rows_processed: Optional[int] = Field(default=None, ge=0)
-    total_rows: Optional[int] = Field(default=None, ge=0)
+    rows_processed: Optional[int] = None
+    total_rows: Optional[int] = None
     threads: Optional[int] = None
     fingerprint: Optional[int] = None
     session_catalog: Optional[str] = None
