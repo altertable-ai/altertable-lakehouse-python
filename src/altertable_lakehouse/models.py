@@ -11,6 +11,7 @@ class ComputeSize(str, Enum):
     XL = "XL"
     XXL = "2XL"
     XXXL = "3XL"
+    # Deprecated: use XXXL (3XL, 128 threads); the server runs 4XL as 3XL.
     XXXXL = "4XL"
     AUTO = "AUTO"
 
