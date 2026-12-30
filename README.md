@@ -45,10 +45,6 @@ marimo edit examples/marimo_notebook.py
 
 Use marimo's Datasources panel to add SQL cells for your own tables.
 
-## Compute sizes
-
-`3XL` (128 threads) is the largest compute size. `4XL` is deprecated and runs as `3XL`.
-
 ## Usage
 
 ### Initialization
