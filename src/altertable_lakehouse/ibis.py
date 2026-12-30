@@ -69,7 +69,7 @@ class Backend(SQLBackend):
 
     def disconnect(self) -> None:
         if self._owns_client:
-            self.client._client.close()
+            self.client.close()
 
     def _query(self, statement: str) -> QueryResult:
         return self.client.query_all(

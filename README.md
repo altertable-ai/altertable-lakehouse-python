@@ -56,6 +56,10 @@ client = Client(username="your_username", password="your_password")
 
 # Disable TLS certificate verification for development only
 client = Client(username="your_username", password="your_password", verify=False)
+
+# The client is closed automatically
+with Client(username="your_username", password="your_password") as client:
+    ...
 ```
 
 ### Querying

@@ -80,6 +80,21 @@ class Client:
             },
         )
 
+    def close(self) -> None:
+        """Close the underlying HTTP client and release its connections."""
+        self._client.close()
+
+    def __enter__(self) -> "Client":
+        return self
+
+    def __exit__(
+        self,
+        _exc_type: object,
+        _exc_value: object,
+        _traceback: object,
+    ) -> None:
+        self.close()
+
     def _handle_error(self, e: Exception) -> NoReturn:
         if isinstance(e, httpx.TimeoutException):
             raise TimeoutError("Request timed out", e)
