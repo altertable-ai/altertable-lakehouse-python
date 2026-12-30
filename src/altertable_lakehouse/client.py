@@ -198,17 +198,20 @@ class Client:
         except httpx.RequestError as e:
             self._handle_error(e)
 
-    def get_query(self, query_id: str) -> QueryLogResponse:
+    def get_query(self, query_id: str, live: bool = False) -> QueryLogResponse:
+        """Get a query log; `live` skips the query history, so polling uses no compute."""
         try:
-            res = self._client.get(f"/query/{query_id}")
+            res = self._client.get(f"/query/{query_id}", params={"live": True} if live else None)
             self._check_response(res)
             return QueryLogResponse(**res.json())
         except httpx.RequestError as e:
             self._handle_error(e)
 
-    def cancel_query(self, query_id: str, session_id: str) -> CancelQueryResponse:
+    def cancel_query(self, query_id: str, session_id: Optional[str] = None) -> CancelQueryResponse:
+        """Cancel a query; only older servers need `session_id`."""
         try:
-            res = self._client.delete(f"/query/{query_id}", params={"session_id": session_id})
+            params = {"session_id": session_id} if session_id is not None else None
+            res = self._client.delete(f"/query/{query_id}", params=params)
             self._check_response(res)
             return CancelQueryResponse(**res.json())
         except httpx.RequestError as e:

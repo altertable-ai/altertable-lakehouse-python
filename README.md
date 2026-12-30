@@ -157,12 +157,15 @@ print(res.connections_errors)
 ```python
 # Get query status
 log_res = client.get_query("query_uuid_here")
-print(log_res.progress)
+print(log_res.percentage, log_res.rows_processed, log_res.total_rows)  # None without an estimate
 
 # Cancel a query
-cancel_res = client.cancel_query("query_uuid_here", "session_id_here")
+cancel_res = client.cancel_query("query_uuid_here")
 print(cancel_res.cancelled)
 ```
+
+To poll progress, pass `live=True`: it skips the query history, so polling uses no compute.
+It raises `ApiError` with status 404 until the query starts, so retry in your loop.
 
 ### Autocomplete
 

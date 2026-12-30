@@ -7,12 +7,24 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 * Close the Python client's connection pool explicitly or with a context manager.
+* Accept `live=True` on `get_query` to poll a query without searching the query history.
+* Expose `threads`, `fingerprint`, `session_catalog`, and `session_schema` on query logs.
+
+### Changed
+
+* Deprecate the `4XL` compute size: the server runs it as `3XL`.
+* Cancel queries by ID alone: `session_id` is now optional.
 
 ### Breaking Changes
 
+* Replace the `SessionKind.HTTP_*` variants with `SessionKind.HTTP`.
+* Replace the nested `progress` attribute of query logs with `percentage`, `rows_processed`, and `total_rows` (all optional).
+* Query log `stats` can be `None`.
 * Drop Python 3.9 support. Python 3.10 or later is required.
 
 ### Fixed
+
+* Decode current HTTP query logs, which `get_query` rejected with a `ValidationError`.
 
 * Refresh patched development dependencies and pin Poetry 2.5.2 in CI.
 
